@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Aizane Shopify - Boutique en Ligne</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Page d'authentification */
+        .auth-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .auth-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .auth-header .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #f39c12;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header .logo span {
+            color: #e74c3c;
+        }
+
+        .auth-tabs {
+            display: flex;
+            background: #f8f9fa;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .auth-tab.active {
+            background: white;
+            color: #f39c12;
+            border-bottom: 3px solid #f39c12;
+        }
+
+        .auth-form {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60, #219a52);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        /* Site principal */
+        .main-site {
+            display: none;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f39c12;
+        }
+
+        .logo span {
+            color: #e74c3c;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #f39c12;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f39c12;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1607082350899-7e105aa886ae?w=1200');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 6rem 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Categories */
+        .categories {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: #2c3e50;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+            text-align: center;
+            padding: 1.5rem;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: #f39c12;
+        }
+
+        .category-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        /* Products */
+        .products {
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-color: #3498db;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            height: 3rem;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 0.5rem;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #7f8c8d;
+            font-size: 1rem;
+            margin-left: 0.5rem;
+        }
+
+        .product-description {
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            height: 3rem;
+            overflow: hidden;
+        }
+
+        .stock-info {
+            font-size: 0.8rem;
+            color: #27ae60;
+            margin-bottom: 1rem;
+        }
+
+        .stock-low {
+            color: #e74c3c;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+            font-size: 1rem;
+        }
+
+        .add-to-cart:hover {
+            background: #219a52;
+        }
+
+        .add-to-cart:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+
+        /* Cart Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #34495e;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #f39c12;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #7f8c8d;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .category-filter {
+            min-width: 200px;
+        }
+
+        .category-filter select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 5px;
+            z-index: 1001;
+            animation: slideIn 0.3s ease;
+            max-width: 300px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .notification.success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .notification.error {
+            background: #e74c3c;
+            color: white;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page d'authentification -->
+    <div class="auth-page" id="authPage">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="logo">E-<span>Aizane</span> Shopify</div>
+                <p>Votre boutique en ligne premium</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Connexion</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">Inscription</button>
+            </div>
+            
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" placeholder="Votre mot de passe" required>
+                </div>
+                <button type="submit" class="btn btn-block">Se connecter</button>
+                <p style="text-align: center; margin-top: 1rem; color: #7f8c8d; font-size: 0.9rem;">
+                    Compte de test: test@e-aizane.com / 123456
+                </p>
+            </form>
+
+            <form class="auth-form" id="registerForm" style="display: none;">
+                <div class="form-group">
+                    <label for="registerName">Nom complet</label>
+                    <input type="text" id="registerName" placeholder="Votre nom complet" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPhone">Téléphone</label>
+                    <input type="tel" id="registerPhone" placeholder="+225 XX XX XX XX">
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Mot de passe</label>
+                    <input type="password" id="registerPassword" placeholder="Minimum 6 caractères" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirmer le mot de passe</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="Confirmer votre mot de passe" required>
+                </div>
+                <button type="submit" class="btn btn-block">Créer mon compte</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Site principal -->
+    <div class="main-site" id="mainSite">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">E-<span>Aizane</span> Shopify</div>
+                    <nav>
+                        <ul>
+                            <li><a href="#accueil">Accueil</a></li>
+                            <li><a href="#categories">Catégories</a></li>
+                            <li><a href="#produits">Produits</a></li>
+                            <li class="cart-icon" onclick="toggleCart()">
+                                🛒 <span class="cart-count">0</span>
+                            </li>
+                            <li class="user-info">
+                                <div class="user-avatar" id="user-avatar">U</div>
+                                <span id="user-name">Utilisateur</span>
+                                <button class="btn btn-danger" onclick="logout()">Déconnexion</button>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero" id="accueil">
+            <div class="container">
+                <h1>Bienvenue sur E-Aizane Shopify</h1>
+                <p>Découvrez nos 64+ produits authentiques aux meilleurs prix en XOF</p>
+                <a href="#produits" class="btn">Explorer la boutique</a>
+            </div>
+        </section>
+
+        <section class="categories" id="categories">
+            <div class="container">
+                <h2 class="section-title">Nos Catégories</h2>
+                <div class="categories-grid" id="categories-container">
+                    <!-- Les catégories seront chargées ici -->
+                </div>
+            </div>
+        </section>
+
+        <section class="products" id="produits">
+            <div class="container">
+                <h2 class="section-title">Nos Produits</h2>
+                
+                <div class="search-filter">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="🔍 Rechercher un produit..." onkeyup="filterProducts()">
+                    </div>
+                    <div class="category-filter">
+                        <select id="categoryFilter" onchange="filterProducts()">
+                            <option value="">Toutes les catégories</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="products-container">
+                    <div class="loading">Chargement des produits...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Modal -->
+        <div class="modal" id="cartModal">
+            <div class="modal-content">
+                <span class="close" onclick="toggleCart()">&times;</span>
+                <h2>Votre Panier</h2>
+                <div id="cart-items">
+                    <!-- Les articles du panier seront affichés ici -->
+                </div>
+                <div class="cart-total" id="cart-total">
+                    Total: 0 XOF
+                </div>
+                <button class="btn btn-success btn-block" style="margin-top: 1rem;" onclick="processPayment()">
+                    💳 Payer avec PayTech
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>E-Aizane Shopify</h3>
+                        <p>Votre boutique en ligne de confiance en Côte d'Ivoire.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Contact</h3>
+                        <p>Email: contact@e-aizane.com</p>
+                        <p>Téléphone: +225 07 07 07 07 07</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Paiement Sécurisé</h3>
+                        <p>Paiements 100% sécurisés avec PayTech</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 E-Aizane Shopify. Tous droits réservés.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Configuration PayTech
+        const PAYTECH_CONFIG = {
+            api_key: '33055ef032abe3a8961037592c7b593283f1e3f60b3df1481f018f6d4e814052',
+            api_secret: 'c564fdb51a67888b029d84d208767f826bdda7ac35dbebb0b86777eae4479b59',
+            env: 'test'
+        };
+
+        // Base de données locale avec 64+ produits
+        const localDatabase = {
+            categories: [
+                { id: 1, name: 'Électronique', slug: 'electronique', description: 'Smartphones, tablettes et accessoires électroniques', image_url: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500' },
+                { id: 2, name: 'Mode Femme', slug: 'mode-femme', description: 'Vêtements et accessoires pour femmes', image_url: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500' },
+                { id: 3, name: 'Mode Homme', slug: 'mode-homme', description: 'Vêtements et accessoires pour hommes', image_url: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500' },
+                { id: 4, name: 'Maison & Déco', slug: 'maison-deco', description: 'Décoration et articles pour la maison', image_url: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500' },
+                { id: 5, name: 'Beauté & Santé', slug: 'beaute-sante', description: 'Produits de beauté et de soins', image_url: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500' },
+                { id: 6, name: 'Sport & Loisirs', slug: 'sport-loisirs', description: 'Équipements sportifs et de loisirs', image_url: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500' },
+                { id: 7, name: 'Informatique', slug: 'informatique', description: 'Ordinateurs et accessoires informatiques', image_url: 'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=500' }
+            ],
+            products: [
+                // Électronique (1-12)
+                { id: 1, name: 'iPhone 15 Pro Max 256GB', description: 'Smartphone Apple 256GB, écran 6.7", caméra triple 48MP, iOS 17', price: 850000, original_price: 950000, image_url: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500', category_id: 1, stock_quantity: 25, sku: 'IP15PM-256', featured: true },
+                { id: 2, name: 'Samsung Galaxy S24 Ultra', description: 'Smartphone Android 512GB, S-Pen, écran Dynamic AMOLED 2X', price: 750000, original_price: 820000, image_url: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500', category_id: 1, stock_quantity: 30, sku: 'SGS24U-512', featured: true },
+                { id: 3, name: 'AirPods Pro 3ème génération', description: 'Écouteurs sans fil avec réduction de bruit active, autonomie 30h', price: 250000, original_price: 300000, image_url: 'https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=500', category_id: 1, stock_quantity: 50, sku: 'AP-PRO3', featured: false },
+                { id: 4, name: 'Samsung Galaxy Watch 6', description: 'Montre connectée 44mm, écran Super AMOLED, suivi santé avancé', price: 180000, original_price: 220000, image_url: 'https://images.unsplash.com/photo-1551816230-ef5deaed4a26?w=500', category_id: 1, stock_quantity: 40, sku: 'SGW6-44', featured: false },
+                { id: 5, name: 'PlayStation 5 Digital Edition', description: 'Console de jeu Sony, SSD 825GB, manuel DualSense, 4K 120fps', price: 450000, original_price: 500000, image_url: 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=500', category_id: 1, stock_quantity: 12, sku: 'PS5-DIGITAL', featured: true },
+                { id: 6, name: 'Xbox Series X 1TB', description: 'Console de jeu Microsoft 1TB, 4K UHD Blu-Ray, 120fps', price: 400000, original_price: 450000, image_url: 'https://images.unsplash.com/photo-1621259182978-fbf832e8d0a5?w=500', category_id: 1, stock_quantity: 18, sku: 'XBOX-SX', featured: false },
+                { id: 7, name: 'Enceinte JBL Flip 6', description: 'Enceinte Bluetooth portable, waterproof IPX7, son stéréo 20W', price: 65000, original_price: 80000, image_url: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500', category_id: 1, stock_quantity: 60, sku: 'JBL-FLIP6', featured: false },
+                { id: 8, name: 'Casque Sony WH-1000XM5', description: 'Casque sans fil avec annulation de bruit, autonomie 30h', price: 150000, original_price: 180000, image_url: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500', category_id: 1, stock_quantity: 35, sku: 'SONY-XM5', featured: true },
+                { id: 9, name: 'Smart TV Samsung 55" 4K UHD', description: 'Téléviseur LED 55 pouces UHD 4K, Smart TV, HDR10+', price: 550000, original_price: 650000, image_url: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500', category_id: 1, stock_quantity: 8, sku: 'TV-S55UHD', featured: true },
+                { id: 10, name: 'Apple Watch Series 9 45mm', description: 'Montre connectée Apple 45mm, GPS + Cellular, écran Retina', price: 350000, original_price: 400000, image_url: 'https://images.unsplash.com/photo-1579586337278-3f436f25d4a1?w=500', category_id: 1, stock_quantity: 25, sku: 'AWS9-45', featured: true },
+                { id: 11, name: 'Nintendo Switch OLED', description: 'Console hybride, écran OLED 7", Joy-Con, autonomie 9h', price: 280000, original_price: 320000, image_url: 'https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=500', category_id: 1, stock_quantity: 22, sku: 'NSW-OLED', featured: false },
+                { id: 12, name: 'Drone DJI Mini 3 Pro', description: 'Drone compact avec caméra 4K, 3 batteries, vol 34min', price: 650000, original_price: 750000, image_url: 'https://images.unsplash.com/photo-1579829366248-204fe8413f31?w=500', category_id: 1, stock_quantity: 10, sku: 'DJI-M3P', featured: true },
+
+                // Mode Femme (13-22)
+                { id: 13, name: 'Robe africaine wax élégante', description: 'Robe traditionnelle en wax 100% coton, coupe moderne, taille unique', price: 45000, original_price: 55000, image_url: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500', category_id: 2, stock_quantity: 45, sku: 'RB-WAX01', featured: true },
+                { id: 14, name: 'Sac à main cuir véritable', description: 'Sac en cuir véritable, compartiment multiple, fermeture sécurisée', price: 75000, original_price: 90000, image_url: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500', category_id: 2, stock_quantity: 30, sku: 'SAC-CUIR', featured: true },
+                { id: 15, name: 'Sandales plateforme confort', description: 'Sandales tendance avec plateforme confortable, semelle antidérapante', price: 25000, original_price: 32000, image_url: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500', category_id: 2, stock_quantity: 60, sku: 'SAND-PLAT', featured: false },
+                { id: 16, name: 'Ensemble complet wax premium', description: 'Top et jupe en wax assortis, création locale, qualité supérieure', price: 55000, original_price: 68000, image_url: 'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500', category_id: 2, stock_quantity: 35, sku: 'ENS-WAX', featured: true },
+                { id: 17, name: 'Bijoux fantaisie dorés assortis', description: 'Collier et boucles d oreilles assortis, plaqué or 18 carats', price: 15000, original_price: 20000, image_url: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=500', category_id: 2, stock_quantity: 80, sku: 'BIJ-FANT', featured: false },
+                { id: 18, name: 'Pagne traditionnel wax', description: 'Tissu wax 100% coton 2m, motif authentique, fabrication locale', price: 12000, original_price: 15000, image_url: 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=500', category_id: 2, stock_quantity: 120, sku: 'PAG-WAX', featured: false },
+                { id: 19, name: 'Chemisier soie africaine luxe', description: 'Chemisier en soie naturelle avec motifs africains, fait main', price: 35000, original_price: 42000, image_url: 'https://images.unsplash.com/photo-1485231183945-fffde7cb34f1?w=500', category_id: 2, stock_quantity: 40, sku: 'CHM-SOIE', featured: true },
+                { id: 20, name: 'Jupe crayon wax élégante', description: 'Jupe crayon élégante en tissu wax, coupe droite, taille S-M-L', price: 28000, original_price: 35000, image_url: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500', category_id: 2, stock_quantity: 55, sku: 'JUP-CRAY', featured: false },
+                { id: 21, name: 'Boubou brodé prestige', description: 'Boubou traditionnel brodé main, qualité premium, tissu haut de gamme', price: 85000, original_price: 100000, image_url: 'https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=500', category_id: 2, stock_quantity: 20, sku: 'BOB-BROD', featured: true },
+                { id: 22, name: 'Chaussures talons aiguilles cuir', description: 'Escarpins en cuir véritable, talon 10cm, confort assuré', price: 45000, original_price: 55000, image_url: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500', category_id: 2, stock_quantity: 35, sku: 'CH-TALON', featured: false },
+
+                // Mode Homme (23-32)
+                { id: 23, name: 'Costume 3 pièces élégant', description: 'Costume élégant 3 pièces, tissu premium, coupe moderne', price: 120000, original_price: 150000, image_url: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500', category_id: 3, stock_quantity: 25, sku: 'COS-3P', featured: true },
+                { id: 24, name: 'Chemise bazin riche brodée', description: 'Chemise en bazin riche, broderie africaine main, qualité luxe', price: 40000, original_price: 50000, image_url: 'https://images.unsplash.com/photo-1621072156002-e2fccdc0b176?w=500', category_id: 3, stock_quantity: 40, sku: 'CHM-BAZ', featured: true },
+                { id: 25, name: 'Baskets de luxe cuir', description: 'Baskets cuir véritable, style urbain et confortable, semelle durable', price: 65000, original_price: 80000, image_url: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500', category_id: 3, stock_quantity: 50, sku: 'BSK-LUX', featured: false },
+                { id: 26, name: 'Boubou homme brodé prestige', description: 'Boubou traditionnel homme, broderie détaillée main, tissu premium', price: 95000, original_price: 115000, image_url: 'https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?w=500', category_id: 3, stock_quantity: 18, sku: 'BOB-HOM', featured: true },
+                { id: 27, name: 'Montre bracelet cuir classique', description: 'Montre élégante avec bracelet cuir véritable, mouvement quartz', price: 55000, original_price: 70000, image_url: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=500', category_id: 3, stock_quantity: 30, sku: 'MONT-CUIR', featured: true },
+                { id: 28, name: 'Pantalon slim wax moderne', description: 'Pantalon slim en tissu wax, coupe moderne, taille 28-40', price: 32000, original_price: 40000, image_url: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500', category_id: 3, stock_quantity: 45, sku: 'PAN-SLIM', featured: false },
+                { id: 29, name: 'Veste en jean décontractée', description: 'Veste décontractée en jean, style casual, poches fonctionnelles', price: 28000, original_price: 35000, image_url: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500', category_id: 3, stock_quantity: 38, sku: 'VST-JEAN', featured: false },
+                { id: 30, name: 'Cravate soie africaine élégante', description: 'Cravate en soie avec motifs africains, fait main, qualité supérieure', price: 18000, original_price: 22000, image_url: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500', category_id: 3, stock_quantity: 65, sku: 'CRV-SOIE', featured: false },
+                { id: 31, name: 'Chaussures cuir habillées classiques', description: 'Chaussures de ville en cuir véritable, semelle cuir, confort optimal', price: 75000, original_price: 90000, image_url: 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=500', category_id: 3, stock_quantity: 28, sku: 'CH-CUIR', featured: true },
+                { id: 32, name: 'Short wax casual été', description: 'Short décontracté en tissu wax, confortable, parfait pour l été', price: 22000, original_price: 28000, image_url: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500', category_id: 3, stock_quantity: 52, sku: 'SHT-WAX', featured: false },
+
+                // Maison & Déco (33-42)
+                { id: 33, name: 'Set de couchage wax complet', description: 'Housse de couette 240x220 et taies en wax assorties, 100% coton', price: 85000, original_price: 105000, image_url: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500', category_id: 4, stock_quantity: 20, sku: 'SET-COUCH', featured: true },
+                { id: 34, name: 'Tapis africain traditionnel artisanal', description: 'Tapis tissé main, motifs ethniques, laine naturelle 2x3m', price: 65000, original_price: 80000, image_url: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500', category_id: 4, stock_quantity: 15, sku: 'TAP-AFR', featured: true },
+                { id: 35, name: 'Vaisselle artisanale 12 pièces', description: 'Set 12 pièces, bols et assiettes artisanaux, motifs traditionnels', price: 45000, original_price: 58000, image_url: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=500', category_id: 4, stock_quantity: 30, sku: 'VAIS-ART', featured: false },
+                { id: 36, name: 'Luminaire suspendu design', description: 'Suspension design, inspiration africaine, matériaux naturels', price: 55000, original_price: 68000, image_url: 'https://images.unsplash.com/photo-1513506003901-6e1179da4f0c?w=500', category_id: 4, stock_quantity: 12, sku: 'LUM-SUSP', featured: true },
+                { id: 37, name: 'Coussins décoratifs wax 4 pièces', description: 'Lot de 4 coussins 40x40cm, motifs wax variés, remplissage plume', price: 35000, original_price: 45000, image_url: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500', category_id: 4, stock_quantity: 40, sku: 'COUS-WAX', featured: false },
+                { id: 38, name: 'Rideaux wax salon premium', description: 'Rideaux en tissu wax, 2 pièces 3x2m, doublure thermique', price: 48000, original_price: 60000, image_url: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500', category_id: 4, stock_quantity: 25, sku: 'RID-WAX', featured: false },
+                { id: 39, name: 'Nappe wax rectangulaire élégante', description: 'Nappe de table 2x1.5m, tissu wax qualité, entretien facile', price: 32000, original_price: 40000, image_url: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500', category_id: 4, stock_quantity: 35, sku: 'NAP-WAX', featured: false },
+                { id: 40, name: 'Statue artisanale bois précieux', description: 'Sculpture sur bois, art traditionnel africain, pièce unique', price: 75000, original_price: 90000, image_url: 'https://images.unsplash.com/photo-1565195618506-5cdb35d9b598?w=500', category_id: 4, stock_quantity: 8, sku: 'STAT-BOIS', featured: true },
+                { id: 41, name: 'Vase céramique artisanale design', description: 'Vase décoratif, motifs géométriques africains, hauteur 35cm', price: 28000, original_price: 35000, image_url: 'https://images.unsplash.com/photo-1578506750705-0d03c3d7cb27?w=500', category_id: 4, stock_quantity: 22, sku: 'VASE-CER', featured: false },
+                { id: 42, name: 'Set de salle de bain luxe', description: 'Serviettes et tapis assortis, qualité premium, 100% coton', price: 42000, original_price: 52000, image_url: 'https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=500', category_id: 4, stock_quantity: 28, sku: 'SET-SDB', featured: false },
+
+                // Beauté & Santé (43-52)
+                { id: 43, name: 'Huile de baobab bio 100ml', description: 'Huile végétale 100% pure, propriétés nutritives, peau et cheveux', price: 12000, original_price: 15000, image_url: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500', category_id: 5, stock_quantity: 80, sku: 'HUI-BAOB', featured: true },
+                { id: 44, name: 'Beurre de karité brut 250g', description: 'Beurre de karité non raffiné, soins naturels, qualité premium', price: 8000, original_price: 10000, image_url: 'https://images.unsplash.com/photo-1600956054489-a23507a64d49?w=500', category_id: 5, stock_quantity: 95, sku: 'BT-KARIT', featured: false },
+                { id: 45, name: 'Savon noir africain traditionnel', description: 'Savon traditionnel aux plantes, peau et cheveux, 200g', price: 5000, original_price: 6500, image_url: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500', category_id: 5, stock_quantity: 120, sku: 'SAV-NOIR', featured: false },
+                { id: 46, name: 'Kit soins cheveux complets', description: 'Shampoing, après-shampoing et masque capillaire, lot de 3', price: 25000, original_price: 32000, image_url: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500', category_id: 5, stock_quantity: 45, sku: 'KIT-CHEV', featured: true },
+                { id: 47, name: 'Parfum concentré bois précieux', description: 'Eau de parfum, notes boisées et épicées, longévité 12h', price: 35000, original_price: 45000, image_url: 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500', category_id: 5, stock_quantity: 60, sku: 'PARF-CONC', featured: false },
+                { id: 48, name: 'Maquillage teint mat longue tenue', description: 'Fond de teint liquide, longue tenue 24h, 5 teintes disponibles', price: 18000, original_price: 22000, image_url: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500', category_id: 5, stock_quantity: 75, sku: 'MAQ-TEINT', featured: false },
+                { id: 49, name: 'Huile essentielle ylang-ylang pure', description: 'Huile essentielle pure, relaxation et soins, flacon 10ml', price: 15000, original_price: 18000, image_url: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500', category_id: 5, stock_quantity: 50, sku: 'HE-YLANG', featured: false },
+                { id: 50, name: 'Masque visage argile purifiant', description: 'Masque purifiant à l argile verte, peau grasse, 100ml', price: 9000, original_price: 12000, image_url: 'https://images.unsplash.com/photo-1570194065650-2f276eef1c31?w=500', category_id: 5, stock_quantity: 85, sku: 'MSK-ARG', featured: false },
+                { id: 51, name: 'Gel douche hydratant parfumé', description: 'Gel douche parfumé, peau sensible, 500ml, pH neutre', price: 7000, original_price: 8500, image_url: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500', category_id: 5, stock_quantity: 110, sku: 'GEL-DOUC', featured: false },
+                { id: 52, name: 'Crème corps nourrissante intensive', description: 'Crème hydratante intensive, beurre de karité, 400ml', price: 12000, original_price: 15000, image_url: 'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500', category_id: 5, stock_quantity: 65, sku: 'CREM-CORP', featured: true },
+
+                // Sport & Loisirs (53-58)
+                { id: 53, name: 'Ballon de football professionnel', description: 'Ballon officiel taille 5, qualité professionnelle, cuir synthétique', price: 25000, original_price: 32000, image_url: 'https://images.unsplash.com/photo-1614632537197-38a17061c2bd?w=500', category_id: 6, stock_quantity: 40, sku: 'BAL-FOOT', featured: false },
+                { id: 54, name: 'Tapis de yoga premium 6mm', description: 'Tapis antidérapant, épaisseur 6mm, dimensions 183x68cm', price: 18000, original_price: 22000, image_url: 'https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=500', category_id: 6, stock_quantity: 55, sku: 'TAP-YOGA', featured: false },
+                { id: 55, name: 'Vélo de course carbone Shimano', description: 'Vélo route carbone, groupe Shimano 105, cadre 54cm', price: 450000, original_price: 550000, image_url: 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=500', category_id: 6, stock_quantity: 8, sku: 'VELO-COUR', featured: true },
+                { id: 56, name: 'Tenue de sport wax technique', description: 'Short et débardeur en tissu wax technique, respirable, taille S-XXL', price: 35000, original_price: 45000, image_url: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500', category_id: 6, stock_quantity: 35, sku: 'TEN-SPORT', featured: false },
+                { id: 57, name: 'Raquette de tennis professionnelle', description: 'Raquette professionnelle, cadre graphite, poids 300g', price: 85000, original_price: 105000, image_url: 'https://images.unsplash.com/photo-1622279457486-62dcc4a431e8?w=500', category_id: 6, stock_quantity: 20, sku: 'RAQ-TENN', featured: true },
+                { id: 58, name: 'Sac de sport multifonction', description: 'Sac spacieux 35L, compartiments multiples, ordinateur 15"', price: 28000, original_price: 35000, image_url: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500', category_id: 6, stock_quantity: 45, sku: 'SAC-SPORT', featured: false },
+
+                // Informatique (59-64)
+                { id: 59, name: 'MacBook Air 13" M3', description: 'Ordinateur portable Apple 256GB SSD, 8GB RAM, écran Retina 13.6"', price: 1250000, original_price: 1400000, image_url: 'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=500', category_id: 7, stock_quantity: 15, sku: 'MBA13-M3', featured: true },
+                { id: 60, name: 'iPad Air 11" M2', description: 'Tablette Apple 128GB, puce M2, écran Liquid Retina, compatible Apple Pencil', price: 650000, original_price: 720000, image_url: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500', category_id: 7, stock_quantity: 20, sku: 'IPAIR-11', featured: true },
+                { id: 61, name: 'Chargeur MagSafe Apple 15W', description: 'Chargeur sans fil magnétique 15W, compatible iPhone 12+', price: 35000, original_price: 45000, image_url: 'https://images.unsplash.com/photo-1609592810794-3cfe650bee0f?w=500', category_id: 7, stock_quantity: 100, sku: 'CH-MAGS', featured: false },
+                { id: 62, name: 'Haltères ajustables 20kg', description: 'Set haltères 20kg, poids ajustables, poignées ergonomiques', price: 45000, original_price: 58000, image_url: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500', category_id: 6, stock_quantity: 25, sku: 'HALT-AJU', featured: false },
+                { id: 63, name: 'Corde à sauter professionnelle', description: 'Corde à sauter professionnelle, poignées ergonomiques, longueur réglable', price: 8000, original_price: 10000, image_url: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500', category_id: 6, stock_quantity: 70, sku: 'CORDE-SAUT', featured: false },
+                { id: 64, name: 'Ballon de basket taille 7', description: 'Ballon taille 7, cuir synthétique, officiel FIBA', price: 22000, original_price: 28000, image_url: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=500', category_id: 6, stock_quantity: 38, sku: 'BAL-BASK', featured: false }
+            ]
+        };
+
+        // Variables globales
+        let cart = [];
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('e-aizane-users') || '[]');
+        let allProducts = localDatabase.products;
+
+        // Compte de test
+        if (!users.find(u => u.email === 'test@e-aizane.com')) {
+            users.push({
+                email: 'test@e-aizane.com',
+                password: '123456',
+                full_name: 'Utilisateur Test',
+                phone: '+225 07 07 07 07 07'
+            });
+            localStorage.setItem('e-aizane-users', JSON.stringify(users));
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthState();
+            setupAuthForms();
+            loadCategories();
+            loadProducts();
+        });
+
+        // Vérifier l'état de l'authentification
+        function checkAuthState() {
+            const savedUser = localStorage.getItem('e-aizane-current-user');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showMainSite();
+                updateUIForUser(currentUser);
+            } else {
+                showAuthPage();
+            }
+        }
+
+        // Afficher la page d'authentification
+        function showAuthPage() {
+            document.getElementById('authPage').style.display = 'flex';
+            document.getElementById('mainSite').style.display = 'none';
+        }
+
+        // Afficher le site principal
+        function showMainSite() {
+            document.getElementById('authPage').style.display = 'none';
+            document.getElementById('mainSite').style.display = 'block';
+        }
+
+        // Mettre à jour l'UI pour l'utilisateur connecté
+        function updateUIForUser(user) {
+            const userName = user.full_name || user.email.split('@')[0];
+            const userInitial = userName.charAt(0).toUpperCase();
+            
+            document.getElementById('user-name').textContent = userName;
+            document.getElementById('user-avatar').textContent = userInitial;
+        }
+
+        // Configuration des formulaires d'authentification
+        function setupAuthForms() {
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+        }
+
+        // Gestion de la connexion
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('e-aizane-current-user', JSON.stringify(user));
+                showMainSite();
+                updateUIForUser(user);
+                showNotification('Connexion réussie! Bienvenue sur E-Aizane Shopify.', 'success');
+            } else {
+                showNotification('Email ou mot de passe incorrect', 'error');
+            }
+        }
+
+        // Gestion de l'inscription
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('registerPhone').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                showNotification('Les mots de passe ne correspondent pas', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showNotification('Le mot de passe doit contenir au moins 6 caractères', 'error');
+                return;
+            }
+
+            if (users.find(u => u.email === email)) {
+                showNotification('Cet email est déjà utilisé', 'error');
+                return;
+            }
+
+            const newUser = {
+                email: email,
+                password: password,
+                full_name: name,
+                phone: phone
+            };
+
+            users.push(newUser);
+            localStorage.setItem('e-aizane-users', JSON.stringify(users));
+            
+            showNotification('Inscription réussie! Bienvenue sur E-Aizane Shopify.', 'success');
+            switchAuthTab('login');
+            
+            // Vider le formulaire
+            document.getElementById('registerForm').reset();
+        }
+
+        // Déconnexion
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('e-aizane-current-user');
+            cart = [];
+            updateCartCount();
+            showAuthPage();
+            showNotification('Déconnexion réussie! À bientôt.', 'success');
+        }
+
+        // Changer d'onglet d'authentification
+        function switchAuthTab(type) {
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            if (type === 'login') {
+                document.getElementById('loginForm').style.display = 'block';
+                document.getElementById('registerForm').style.display = 'none';
+            } else {
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('registerForm').style.display = 'block';
+            }
+        }
+
+        // Charger les catégories
+        function loadCategories() {
+            const categories = localDatabase.categories;
+            displayCategories(categories);
+            populateCategoryFilter(categories);
+        }
+
+        // Charger les produits
+        function loadProducts() {
+            displayProducts(allProducts);
+        }
+
+        // Afficher les catégories
+        function displayCategories(categories) {
+            const container = document.getElementById('categories-container');
+            container.innerHTML = categories.map(category => `
+                <div class="category-card" onclick="filterByCategory(${category.id})">
+                    <img src="${category.image_url}" alt="${category.name}">
+                    <h3>${category.name}</h3>
+                </div>
+            `).join('');
+        }
+
+        // Peupler le filtre de catégories
+        function populateCategoryFilter(categories) {
+            const filter = document.getElementById('categoryFilter');
+            filter.innerHTML = '<option value="">Toutes les catégories</option>' +
+                categories.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
+        }
+
+        // Afficher les produits
+        function displayProducts(products) {
+            const container = document.getElementById('products-container');
+            
+            if (products.length === 0) {
+                container.innerHTML = '<div class="loading">Aucun produit trouvé</div>';
+                return;
+            }
+
+            container.innerHTML = products.map(product => {
+                const category = localDatabase.categories.find(c => c.id === product.category_id);
+                const stockClass = product.stock_quantity < 10 ? 'stock-low' : '';
+                const stockText = product.stock_quantity === 0 ? 'Rupture de stock' : 
+                                product.stock_quantity < 10 ? `⚠️ Stock faible: ${product.stock_quantity}` : 
+                                `📦 En stock: ${product.stock_quantity}`;
+                
+                return `
+                <div class="product-card">
+                    <img src="${product.image_url}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-price">
+                            ${formatPrice(product.price)} XOF
+                            ${product.original_price ? `<span class="original-price">${formatPrice(product.original_price)} XOF</span>` : ''}
+                        </div>
+                        <p class="stock-info ${stockClass}">${stockText}</p>
+                        <p class="product-description">${product.description}</p>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})" ${product.stock_quantity === 0 ? 'disabled' : ''}>
+                            ${product.stock_quantity === 0 ? 'Rupture de stock' : '🛒 Ajouter au Panier'}
+                        </button>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        // Filtrer les produits
+        function filterProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const categoryId = document.getElementById('categoryFilter').value;
+
+            let filteredProducts = allProducts;
+
+            // Filtre par recherche
+            if (searchTerm) {
+                filteredProducts = filteredProducts.filter(product => 
+                    product.name.toLowerCase().includes(searchTerm) ||
+                    product.description.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            // Filtre par catégorie
+            if (categoryId) {
+                filteredProducts = filteredProducts.filter(product => 
+                    product.category_id == categoryId
+                );
+            }
+
+            displayProducts(filteredProducts);
+        }
+
+        // Filtrer par catégorie (click sur carte catégorie)
+        function filterByCategory(categoryId) {
+            document.getElementById('categoryFilter').value = categoryId;
+            filterProducts();
+            document.getElementById('produits').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Format du prix
+        function formatPrice(price) {
+            return new Intl.NumberFormat('fr-FR').format(price);
+        }
+
+        // Gestion du panier
+        function addToCart(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            if (product.stock_quantity === 0) {
+                showNotification('Produit en rupture de stock', 'error');
+                return;
+            }
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                if (existingItem.quantity < product.stock_quantity) {
+                    existingItem.quantity += 1;
+                } else {
+                    showNotification('Stock insuffisant pour ce produit', 'error');
+                    return;
+                }
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+
+            updateCartCount();
+            showNotification(`🎉 ${product.name} ajouté au panier!`, 'success');
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = count;
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            if (modal.style.display === 'block') {
+                modal.style.display = 'none';
+            } else {
+                updateCartDisplay();
+                modal.style.display = 'block';
+            }
+        }
+
+        function updateCartDisplay() {
+            const container = document.getElementById('cart-items');
+            const totalElement = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p>Votre panier est vide</p>';
+                totalElement.textContent = 'Total: 0 XOF';
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div>
+                        <h4>${item.name}</h4>
+                        <p>${formatPrice(item.price)} XOF x ${item.quantity}</p>
+                    </div>
+                    <div>
+                        <strong>${formatPrice(item.price * item.quantity)} XOF</strong>
+                        <button onclick="removeFromCart(${item.id})" style="margin-left: 10px; color: red; border: none; background: none; cursor: pointer;">
+                            ❌
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            totalElement.textContent = `Total: ${formatPrice(total)} XOF`;
+        }
+
+        // Processus de paiement PayTech
+        async function processPayment() {
+            if (cart.length === 0) {
+                alert('Votre panier est vide!');
+                return;
+            }
+
+            if (!currentUser) {
+                showNotification('Veuillez vous connecter pour payer', 'error');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const userName = currentUser.full_name || currentUser.email;
+
+            const payload = {
+                item_name: "Paiement E-Aizane Store",
+                item_price: total,
+                currency: "XOF",
+                ref_command: "CMD" + Date.now(),
+                env: PAYTECH_CONFIG.env,
+                command_name: "Commande E-Aizane",
+                ipn_url: window.location.href,
+                success_url: window.location.href,
+                cancel_url: window.location.href,
+                custom_field: "E-AizaneClient",
+                firstname: userName,
+                email: currentUser.email
+            };
+
+            try {
+                const response = await fetch("https://paytech.sn/api/payment/request-payment", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "API_KEY": PAYTECH_CONFIG.api_key,
+                        "API_SECRET": PAYTECH_CONFIG.api_secret
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+                if (data && data.redirect_url) {
+                    // Sauvegarder la commande avant redirection
+                    saveOrder(total, payload.ref_command);
+                    window.location.href = data.redirect_url;
+                } else {
+                    alert("Erreur de paiement. Vérifiez les informations.");
+                    console.error('PayTech Error:', data);
+                }
+            } catch (error) {
+                alert("Une erreur s'est produite lors du paiement !");
+                console.error('Payment Error:', error);
+            }
+        }
+
+        // Sauvegarder la commande
+        function saveOrder(total, orderNumber) {
+            const orders = JSON.parse(localStorage.getItem('e-aizane-orders') || '[]');
+            const order = {
+                id: Date.now(),
+                user_email: currentUser.email,
+                order_number: orderNumber,
+                total_amount: total,
+                items: cart,
+                status: 'pending',
+                payment_status: 'pending',
+                created_at: new Date().toISOString()
+            };
+            
+            orders.push(order);
+            localStorage.setItem('e-aizane-orders', JSON.stringify(orders));
+            
+            // Vider le panier après sauvegarde
+            cart = [];
+            updateCartCount();
+            toggleCart();
+        }
+
+        function showNotification(message, type = 'success') {
+            // Supprimer les notifications existantes
+            document.querySelectorAll('.notification').forEach(notif => notif.remove());
+
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Fermer les modales en cliquant à l'extérieur
+        window.onclick = function(event) {
+            const cartModal = document.getElementById('cartModal');
+            if (event.target === cartModal) {
+                toggleCart();
+            }
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
